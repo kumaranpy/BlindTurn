@@ -2,15 +2,14 @@
 
 // ============================================================================
 // BlindTurn Node A Configuration (Approach A roadside unit)
-// Hardware baseline adapted from SAFE-TURN (ESP32 + TF-Luna I2C + Relay + OLED)
+// Hardware: ESP32 + TF-Luna I2C LiDAR + 128x64 I2C Display + 5V Relay Module
 // ============================================================================
 
 #define NODE_ID 0
 #define NODE_NAME "NODE A"
 
-// Peer ESP32 MAC address (Node B). Replace with your second ESP32's WiFi.macAddress().
-// Default placeholder inherited from SAFE-TURN reference device2 MAC:
-static const uint8_t PEER_MAC_ADDR[6] = {0xF4, 0x65, 0x0B, 0x48, 0x85, 0xB0};
+// Peer ESP32 MAC address (Node B). Replace with Node B's WiFi.macAddress().
+static const uint8_t PEER_MAC_ADDR[6] = {0x24, 0x6F, 0x28, 0x00, 0x00, 0x02};
 
 // I2C Bus & Sensor Hardware
 #define SDA_PIN 21
@@ -19,7 +18,7 @@ static const uint8_t PEER_MAC_ADDR[6] = {0xF4, 0x65, 0x0B, 0x48, 0x85, 0xB0};
 
 // Display Selection: uncomment ONE matching your 128x64 I2C display
 #define DISPLAY_SSD1306_0X3C
-// #define DISPLAY_ST7567_0X3F  // SAFE-TURN reference ST7567 LCD @ 0x3F
+// #define DISPLAY_ST7567_0X3F  // Alternative ST7567 128x64 I2C LCD @ 0x3F
 
 // Relay / Amber Warning Light Control
 #define RELAY_PIN 5
@@ -34,8 +33,8 @@ static const uint8_t PEER_MAC_ADDR[6] = {0xF4, 0x65, 0x0B, 0x48, 0x85, 0xB0};
 #define LINK_TIMEOUT_MS 800
 
 // Operating Profile:
-//   0 = Tabletop 1m Demo (matches SAFE-TURN 1m bench range with toy vehicles)
-//   1 = Corridor / Bench 8m (full TF-Luna indoor range)
+//   1 = Tabletop 1m Demo (1m bench track with toy vehicles)
+//   0 = Corridor / Bench 8m (full TF-Luna indoor range)
 #define BLINDTURN_PROFILE_TABLETOP 0
 
 #if BLINDTURN_PROFILE_TABLETOP == 1

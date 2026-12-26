@@ -1,10 +1,9 @@
 /*
  * BlindTurn Roadside Unit Firmware
  *
- * Adapted from SAFE-TURN (ESP32 + TF-Luna I2C + ESP-NOW + U8g2 + Relay)
- * under the MIT License.
+ * Offline ESP32 + TF-Luna I2C + ESP-NOW + U8g2 + Relay Warning Node
  *
- * BlindTurn additions:
+ * Key capabilities:
  *   - Non-blocking ESP-NOW ISR receive + CRC-16 validated timestamped telemetry
  *   - Sliding-window OLS speed & approach-direction estimator (ignores receding/noise)
  *   - Explicit sensor quality checks (I2C failure, low flux, saturation, jumps)

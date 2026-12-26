@@ -203,7 +203,7 @@ export const App: React.FC = () => {
           <div>
             <h1>BlindTurn Operations & Evaluation Console</h1>
             <p>
-              Offline-first ESP32 + TF-Luna speed-aware curve warning system · Hardware reference: SAFE-TURN (MIT)
+              Offline-first ESP32 + TF-Luna speed-aware curve warning system · Direct ESP-NOW & Live Evaluation
             </p>
           </div>
         </div>

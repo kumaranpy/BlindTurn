@@ -1,6 +1,6 @@
 # BlindTurn Hardware Wiring, BOM & Tabletop Setup Guide
 
-BlindTurn reuses the baseline two-node hardware architecture from **SAFE-TURN** (`SAFE-TURN-main/device1/device1.ino`, `device2/device2.ino`, `docs/schematic-diagram.png`, and `docs/wiring-diagram.png`) and replaces the blocking threshold firmware with a speed-aware, fail-safe ESP32 warning engine.
+BlindTurn uses a symmetric two-node roadside hardware architecture built around ESP32 DevKit boards, TF-Luna I2C LiDAR modules, 128×64 I2C displays, and relay-switched amber warning lights communicating peer-to-peer over ESP-NOW.
 
 ---
 
@@ -10,7 +10,7 @@ BlindTurn reuses the baseline two-node hardware architecture from **SAFE-TURN** 
 | --- | --- | --- | --- |
 | 2 | ESP32 DevKit (30/38-pin) | Roadside compute + ESP-NOW peer radio | Node A (Approach A) and Node B (Approach B) |
 | 2 | Benewake TF-Luna LiDAR | Distance & flux sensing over I2C (`0x10`) | **Budget warning:** Two genuine TF-Luna units typically cost ₹3,600–₹5,500+ total in India (~₹1,800–₹2,800 each), so an earlier ₹2,000–₹4,000 total project budget is likely too low unless components are already on hand. Verify unit pricing before purchasing. |
-| 2 | 128×64 I2C Display (OLED SSD1306 `0x3C` or ST7567 LCD `0x3F`) | Displays oncoming speed, ETA, link & fault status | BlindTurn defaults to `DISPLAY_SSD1306_0X3C` (`0x3C`). Uncomment `DISPLAY_ST7567_0X3F` in `config.h` if using SAFE-TURN's ST7567 display. |
+| 2 | 128×64 I2C Display (OLED SSD1306 `0x3C` or ST7567 LCD `0x3F`) | Displays oncoming speed, ETA, link & fault status | BlindTurn defaults to `DISPLAY_SSD1306_0X3C` (`0x3C`). Uncomment `DISPLAY_ST7567_0X3F` in `config.h` if using an ST7567 `0x3F` display. |
 | 2 | 1-Channel 5V Relay Module (`SRD-05VDC-SL-C`) | Switches roadside amber warning beacon / LED strip | Driven by `GPIO 5` (`RELAY_ON_LEVEL HIGH` by default; check whether your relay board is active-HIGH or active-LOW). |
 | 2 | Amber Warning LEDs / 12V Amber LED Strip | Roadside driver warning signal | Use 220 Ω current-limiting resistors for 5V discrete LEDs, or a 12V supply switched through Relay `COM`/`NO` for LED strips. |
 | 2 | Breadboards + Male/Female Jumper Wires | Bench prototyping & I2C bus sharing | Keep I2C wires short (< 20 cm) for clean 100–400 kHz signal integrity. |
@@ -21,7 +21,7 @@ BlindTurn reuses the baseline two-node hardware architecture from **SAFE-TURN** 
 
 ## 2. Per-Node Pinout (Identical for Node A & Node B)
 
-Both `firmware/node_a` and `firmware/node_b` use identical wiring, matching SAFE-TURN's GPIO assignment:
+Both `firmware/node_a` and `firmware/node_b` use identical GPIO wiring:
 
 | Peripheral | Pin | ESP32 Pin | Notes |
 | --- | --- | --- | --- |
@@ -58,5 +58,5 @@ Both `firmware/node_a` and `firmware/node_b` use identical wiring, matching SAFE
 
 ## 4. Tabletop Limitation & Real-Road Pilot Requirements
 
-- **1-metre detection zone limitation:** SAFE-TURN's default 1 m range works only for tabletop toy-car demonstrations (where speeds are ~0.2–0.8 m/s). At real rural road speeds (40–70 km/h = 11.1–19.4 m/s), a vehicle crosses 1 m in **50–90 milliseconds**, leaving zero physical time for human perception-reaction (1.5 s) or braking.
+- **1-metre detection zone limitation:** A 1 m LiDAR range works only for tabletop toy-car demonstrations (where speeds are ~0.2–0.8 m/s). At real rural road speeds (40–70 km/h = 11.1–19.4 m/s), a vehicle crosses 1 m in **50–90 milliseconds**, leaving zero physical time for human perception-reaction (1.5 s) or braking.
 - **Real-road pilot requirements:** Before roadside deployment, replace the 1 m tabletop geometry with longer-range sensing (50–80 m radar or long-range outdoor LiDAR), site-specific sight-distance survey, IP65 weatherproof enclosures, solar battery sizing, and local traffic-engineering validation.

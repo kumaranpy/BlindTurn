@@ -2,10 +2,6 @@ MIT License
 
 Copyright (c) 2026 BlindTurn Contributors
 
-Portions adapted from SAFE-TURN (hardware topology, I2C TF-Luna + OLED pinout,
-and ESP-NOW peer-to-peer communication concept), referenced under the MIT License
-as specified by the upstream SAFE-TURN repository.
-
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

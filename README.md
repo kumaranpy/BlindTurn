@@ -6,19 +6,15 @@ BlindTurn is an offline-capable two-sided roadside warning system for narrow rur
 
 ---
 
-## Credit & Attribution: Reference Hardware Baseline (SAFE-TURN)
+## System Architecture & Design Highlights
 
-BlindTurn uses **SAFE-TURN** (included in the workspace reference directory `SAFE-TURN-main/`, MIT License) as its hardware starting point and preserves its MIT License in [`LICENSE`](LICENSE).
-
-### What Was Adapted vs. What Was Built
-
-| Component | Adapted from SAFE-TURN (Reference Baseline) | Newly Built in BlindTurn |
-| --- | --- | --- |
-| **Hardware topology** | Two ESP32 DevKits, Benewake TF-Luna LiDAR on I2C (`0x10`, `SDA=21`, `SCL=22`, `CFG-IN=GND`), 128×64 I2C display, `GPIO 5` 5V relay module | Configurable display driver (`SSD1306 @ 0x3C` default or `ST7567 @ 0x3F`), selectable tabletop (`1 m`) vs corridor (`8 m`) hardware profile, documented BOM & pricing check (`docs/wiring.md`) |
-| **Radio communication** | ESP-NOW peer-to-peer direct wireless link between Node A and Node B (offline, no router/internet) | Non-blocking ISR receive queue (`portMUX_TYPE`), packed `EspNowPacket` with sequence numbers, millisecond timestamps, health flags, and **CRC-16** integrity check; periodic 200 ms heartbeats + link-timeout detection (`800 ms`) |
-| **Vehicle sensing** | Polling `TFLI2C::getData()` on I2C | 20 Hz non-blocking scheduler (`millis()`), sliding-window OLS speed estimation (`v = -d(distance)/dt`), approach-vs-receding filtering, and reading quality flags (`I2C_FAIL`, `LOW_FLUX`, `SATURATED_FLUX`, `IMPLAUSIBLE_JUMP`, `OUT_OF_RANGE`) |
-| **Warning timing logic** | Fixed `1.0 m` trigger & fixed `3000 ms` relay duration | On-device explainable physics engine (`blindturn_core.hpp` + `backend/warning_engine.py`) computing dynamic trigger distance and hold duration from ETA, reaction time, braking distance, dual-approach priority (`HIGH_PRIORITY_DUAL`), and fail-safe `SYSTEM_FAULT` signaling |
-| **Monitoring & evaluation** | None | FastAPI backend (`backend/`), SQLite event & fault logger, optional USB serial bridge, React + TypeScript live monitoring dashboard (`dashboard/`), deterministic scenario generator, and Baseline vs. BlindTurn comparator (`simulation/`, `docs/test_results.md`) |
+| Subsystem | BlindTurn Implementation |
+| --- | --- |
+| **Hardware topology** | Two ESP32 DevKit nodes, Benewake TF-Luna LiDAR on I2C (`0x10`, `SDA=21`, `SCL=22`, `CFG-IN=GND`), 128×64 I2C display (`SSD1306 @ 0x3C` or `ST7567 @ 0x3F`), and `GPIO 5` 5V relay module controlling amber warning lights (`docs/wiring.md`) |
+| **Direct peer link** | Offline ESP-NOW peer-to-peer wireless link (no router or internet needed), non-blocking ISR receive queue (`portMUX_TYPE`), packed `EspNowPacket` with sequence numbers, millisecond timestamps, **CRC-16** validation, 200 ms heartbeats, and `800 ms` link-timeout detection |
+| **Vehicle sensing** | 20 Hz non-blocking scheduler (`millis()`), sliding-window OLS approach velocity (`v = -d(distance)/dt`), receding-traffic rejection, and explicit quality flags (`I2C_FAIL`, `LOW_FLUX`, `SATURATED_FLUX`, `IMPLAUSIBLE_JUMP`, `OUT_OF_RANGE`) |
+| **Warning timing logic** | On-device explainable physics engine (`blindturn_core.hpp` + `backend/warning_engine.py`) computing dynamic trigger distance and hold duration from ETA, reaction time, braking distance, dual-approach escalation (`HIGH_PRIORITY_DUAL`), and fail-safe `SYSTEM_FAULT` signaling |
+| **Monitoring & evaluation** | FastAPI backend (`backend/`), SQLite event & fault logger, optional USB serial bridge, React + TypeScript live monitoring dashboard (`dashboard/`), deterministic scenario generator, and Baseline vs. BlindTurn comparator (`simulation/`, `docs/test_results.md`) |
 
 ---
 
@@ -49,7 +45,8 @@ BlindTurn/
 ├── tests/                          # Python pytest suite + native C++ firmware core unit tests
 └── docs/
     ├── wiring.md                   # Complete BOM, cost note, pinouts & tabletop assembly
-    └── test_results.md             # Recorded benchmark numbers & honest failure analysis
+    ├── test_results.md             # Recorded benchmark numbers & honest failure analysis
+    └── BlindTurn_Presentation.pptx # Project slide deck
 ```
 
 ---

@@ -59,7 +59,7 @@ PROFILES: Dict[str, RoadProfile] = {
         link_timeout_ms=800,
         min_adequate_lead_time_s=2.5,      # Reaction (1.5s) + minimum braking margin (1.0s)
         baseline_trigger_distance_m=20.0,  # Fixed-distance trigger baseline
-        baseline_fixed_duration_s=3.0,     # SAFE-TURN fixed 3 s duration
+        baseline_fixed_duration_s=3.0,     # Fixed 3 s warning duration baseline
     ),
     "tfluna_corridor": RoadProfile(
         name="tfluna_corridor",
@@ -88,10 +88,10 @@ PROFILES: Dict[str, RoadProfile] = {
     ),
     "tabletop_1m": RoadProfile(
         name="tabletop_1m",
-        label="Tabletop 1 m Demo (SAFE-TURN Reference Scale)",
+        label="Tabletop 1 m Demo (Bench Scale)",
         description=(
-            "1-metre tabletop prototype matching SAFE-TURN's default 1.0 m detection zone and "
-            "3.0 s fixed relay duration with toy vehicles. Cannot support real highway speeds."
+            "1-metre tabletop prototype with a 1.0 m fixed detection zone and "
+            "3.0 s fixed relay duration baseline for toy vehicles. Cannot support real highway speeds."
         ),
         sensor_range_m=1.0,
         sensor_offset_to_curve_m=0.0,
@@ -108,8 +108,8 @@ PROFILES: Dict[str, RoadProfile] = {
         clearance_hold_s=0.8,
         link_timeout_ms=800,
         min_adequate_lead_time_s=0.8,
-        baseline_trigger_distance_m=1.0,   # Exact SAFE-TURN default threshold
-        baseline_fixed_duration_s=3.0,     # Exact SAFE-TURN default relay duration
+        baseline_trigger_distance_m=1.0,   # Fixed 1.0 m tabletop trigger baseline
+        baseline_fixed_duration_s=3.0,     # Fixed 3.0 s relay duration baseline
     ),
 }
 

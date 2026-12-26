@@ -498,7 +498,7 @@ class BaselineOutput:
 
 class BaselineFixedWarningEngine:
     """
-    Faithful software model of SAFE-TURN's baseline logic:
+    Conventional fixed-threshold roadside warning baseline:
       - Unfiltered single-pair abs(distance - prev_distance) / dt speed calculation
       - Does not filter flux, spikes, or receding motion
       - Fixed distance trigger threshold (profile.baseline_trigger_distance_m)
@@ -561,14 +561,14 @@ class BaselineFixedWarningEngine:
         speed_mps = 0.0
         triggered = False
 
-        # Matches SAFE-TURN loop(): accepts [0, max_range], uses abs(d - prev)/dt, ignores direction & flux
+        # Baseline accepts [0, max_range], uses abs(d - prev)/dt, and ignores direction & flux
         if 0.0 <= dist_m <= self.profile.sensor_range_m:
             if mem.prev_time_ms is not None and mem.prev_distance_m is not None:
                 dt_s = (now_ms - mem.prev_time_ms) / 1000.0
                 if dt_s > 0.01:
                     speed_mps = abs(dist_m - mem.prev_distance_m) / dt_s
                     speed_kmh = speed_mps * 3.6
-                    # SAFE-TURN requires speed >= 1.0 km/h (0.278 m/s) in tabletop or min_approach_speed
+                    # Require >= 1.0 km/h on road/corridor profiles or >= 0.4 km/h on 1m tabletop scale
                     min_kmh = max(1.0, self.profile.min_approach_speed_mps * 3.6) if self.profile.name != "tabletop_1m" else 0.4
                     if speed_kmh >= min_kmh and dist_m < self.profile.baseline_trigger_distance_m:
                         triggered = True

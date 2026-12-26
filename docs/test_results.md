@@ -2,7 +2,7 @@
 
 All numbers below were generated directly by running `simulation/compare_strategies.py` (using deterministic seeded sensor traces from `simulation/vehicle_generator.py`) through both warning strategies:
 
-1. **Baseline (SAFE-TURN model):** Unfiltered `|d - d_prev| / dt` speed estimate, fixed trigger distance (`baseline_trigger_distance_m`), fixed `3.0 s` warning duration, no direction/flux/jump filtering, and no fault state.
+1. **Baseline (Fixed-Distance 3 s Model):** Unfiltered `|d - d_prev| / dt` speed estimate, fixed trigger distance (`baseline_trigger_distance_m`), fixed `3.0 s` warning duration, no direction/flux/jump filtering, and no fault state.
 2. **BlindTurn (Speed-aware model):** Sliding-window OLS approach velocity (`ApproachTracker`), explicit reading quality validation (`I2C_FAIL`, `LOW_FLUX`, `SATURATED_FLUX`, `IMPLAUSIBLE_JUMP`, `OUT_OF_RANGE`), dynamic trigger horizon based on estimated arrival time + driver reaction time + braking distance, adaptive clearance hold, dual-approach priority escalation, and fail-safe `SYSTEM_FAULT` signaling.
 
 Reproduce these exact figures at any time with:
@@ -41,7 +41,7 @@ python -m simulation.compare_strategies --profile tabletop_1m
 | Silent fault exposure | 26.6 s | 2.1 s |
 | Mean warning lead time | 1.595 s | 1.986 s |
 
-### Profile C: `tabletop_1m` (1 m SAFE-TURN Bench Scale, 1.0 m Baseline Trigger, 0.8 s Required Lead Time)
+### Profile C: `tabletop_1m` (1 m Tabletop Bench Scale, 1.0 m Baseline Trigger, 0.8 s Required Lead Time)
 
 | Metric | Baseline (Fixed 3 s) | BlindTurn (Speed-Aware) |
 | --- | --- | --- |

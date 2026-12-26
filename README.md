@@ -44,9 +44,11 @@ BlindTurn/
 │   └── compare_strategies.py       # Evaluates Baseline vs BlindTurn on identical recordings
 ├── tests/                          # Python pytest suite + native C++ firmware core unit tests
 └── docs/
-    ├── wiring.md                   # Complete BOM, cost note, pinouts & tabletop assembly
-    ├── test_results.md             # Recorded benchmark numbers & honest failure analysis
-    └── BlindTurn_Presentation.pptx # Project slide deck
+    ├── project_overview.md              # Full project idea, architecture & technical description
+    ├── wiring.md                        # Complete BOM, cost note, pinouts & tabletop assembly
+    ├── test_results.md                  # Recorded benchmark numbers & honest failure analysis
+    ├── BlindTurn_Presentation.pptx      # Project slide deck
+    └── BlindTurn_Project_Documentation.docx  # Printable Word project specification
 ```
 
 ---

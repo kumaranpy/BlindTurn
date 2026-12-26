@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Runtime logs & databases
+*.db
+*.db-journal
+*.sqlite
+backend/data/*.db
+backend/data/*.jsonl
+
+# Node / Dashboard
+dashboard/node_modules/
+dashboard/dist/
+
+# C++ test binaries
+tests/*.exe
+*.o
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
